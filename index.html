@@ -952,37 +952,89 @@
   }
 
   /* ============================================================
+     POUR QUI — secteurs couverts
+     ============================================================ */
+  .sector-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+  }
+  .sector {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+  .sector:hover { border-color: var(--cyan); transform: translateY(-2px); }
+  .sector strong { font-size: 1.02rem; font-weight: 700; }
+  .sector span { color: var(--ink-mute); font-size: 0.9rem; line-height: 1.5; }
+  .sector-note {
+    text-align: center;
+    color: var(--ink-mute);
+    font-size: 0.95rem;
+    margin-top: 28px;
+  }
+  .sector-note a { color: var(--cyan); }
+
+  /* ============================================================
      FOOTER
      ============================================================ */
   footer {
-    padding: 36px 0 40px;
+    padding: 36px 0 48px;
   }
   .footer-inner {
-    padding: 24px 32px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 16px;
+    padding: 40px 40px 32px;
   }
-  .footer-brand {
+  /* Colonnes fluides : le pied de page se réorganise seul, du téléphone au
+     grand écran, sans point de rupture à maintenir. */
+  .footer-cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 32px 24px;
+    margin-bottom: 36px;
+  }
+  .footer-col h4 {
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 9px; }
+  .footer-col a {
     color: var(--ink-soft);
     font-size: 0.92rem;
-  }
-  .footer-links {
-    display: flex;
-    gap: 24px;
-    list-style: none;
-  }
-  .footer-links a {
-    color: var(--ink-soft);
-    font-size: 0.9rem;
+    text-decoration: none;
     display: inline-flex;
     align-items: center;
     gap: 6px;
     transition: color 0.2s;
   }
-  .footer-links a:hover { color: var(--cyan); }
+  .footer-col a:hover { color: var(--cyan); }
+  .footer-bottom {
+    border-top: 1px solid var(--glass-border);
+    padding-top: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .footer-brand {
+    color: var(--ink-mute);
+    font-size: 0.88rem;
+  }
+  .footer-legal-note {
+    color: var(--ink-faint);
+    font-size: 0.82rem;
+    max-width: 62ch;
+  }
 
   /* ============================================================
      ANIMATIONS — Reveal on scroll
@@ -2455,6 +2507,42 @@
   </div>
 </section>
 
+<!-- ============== POUR QUI ==============
+     Section créée pour que les liens « métiers » du pied de page mènent
+     quelque part de réel. Un pied de page riche dont chaque entrée renvoie
+     vers une page inexistante dessert le site : liens morts pour le visiteur,
+     signal négatif pour les moteurs. Ces secteurs sont aussi les mots par
+     lesquels un professionnel cherche un outil comme celui-ci — ils n'étaient
+     écrits nulle part sur la page. -->
+<section id="secteurs">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">Pour qui</span>
+      <h2 class="section-title">Partout où l'on réserve <span class="cyan">un créneau</span></h2>
+      <p class="section-sub">
+        L'agent apprend le parcours de réservation de votre site, quel que soit
+        votre métier. Voici ceux pour lesquels il est déjà éprouvé.
+      </p>
+    </div>
+
+    <div class="sector-grid reveal">
+      <div class="sector"><strong>Hôtels</strong><span>Chambres, nuitées, arrivées et départs</span></div>
+      <div class="sector"><strong>Restaurants</strong><span>Tables, services, nombre de couverts</span></div>
+      <div class="sector"><strong>Salons de coiffure</strong><span>Prestations, praticien, créneaux</span></div>
+      <div class="sector"><strong>Instituts et spas</strong><span>Soins, durées variables, cabines</span></div>
+      <div class="sector"><strong>Cabinets et praticiens</strong><span>Consultations, premières visites, suivis</span></div>
+      <div class="sector"><strong>Locations saisonnières</strong><span>Séjours, minimum de nuits, disponibilités</span></div>
+      <div class="sector"><strong>Activités et visites</strong><span>Billets datés, sessions, groupes</span></div>
+      <div class="sector"><strong>Transport et VTC</strong><span>Trajets, adresses de départ et d'arrivée</span></div>
+    </div>
+
+    <p class="sector-note reveal">
+      Votre métier n'est pas dans la liste ? L'agent découvre seul le parcours
+      d'un site qu'il ne connaît pas. <a href="#installation">Voyez comment il s'installe</a>.
+    </p>
+  </div>
+</section>
+
 <!-- ============== CTA FINAL ============== -->
 <section class="final-section" id="tarifs">
   <div class="container">
@@ -2485,34 +2573,70 @@
 <footer>
   <div class="container">
     <div class="footer-inner glass-soft">
-      <div class="footer-brand">Atlas Master — agent de réservation autonome</div>
-      <ul class="footer-links">
-        <li>
-          <a href="https://reservation.atlasflash.com/demo" target="_blank" rel="noopener">
-            Démonstration
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-              <polyline points="15 3 21 3 21 9"/>
-              <line x1="10" y1="14" x2="21" y2="3"/>
-            </svg>
-          </a>
-        </li>
-        <li>
-          <a href="https://reservation.atlasflash.com/docs" target="_blank" rel="noopener">
-            API
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-              <polyline points="15 3 21 3 21 9"/>
-              <line x1="10" y1="14" x2="21" y2="3"/>
-            </svg>
-          </a>
-        </li>
-        <!-- Obligatoires, et accessibles depuis toutes les pages : des mentions
-             légales publiées mais introuvables ne remplissent pas leur rôle. -->
-        <li><a href="/mentions-legales">Mentions légales</a></li>
-        <li><a href="/confidentialite">Confidentialité</a></li>
-        <li><a href="/conditions">Conditions d'utilisation</a></li>
-      </ul>
+      <div class="footer-cols">
+
+        <div class="footer-col">
+          <h4>Produit</h4>
+          <ul>
+            <li><a href="#fonctionnalites">Fonctionnalités</a></li>
+            <li><a href="#comment">Comment ça marche</a></li>
+            <li><a href="#demonstration">Démonstration</a></li>
+            <li><a href="#fiabilite">Fiabilité</a></li>
+            <li><a href="#simulation">Estimer le gain</a></li>
+            <li><a href="#tarifs">Tarifs</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Secteurs</h4>
+          <ul>
+            <li><a href="#secteurs">Hôtels</a></li>
+            <li><a href="#secteurs">Restaurants</a></li>
+            <li><a href="#secteurs">Salons de coiffure</a></li>
+            <li><a href="#secteurs">Instituts et spas</a></li>
+            <li><a href="#secteurs">Cabinets et praticiens</a></li>
+            <li><a href="#secteurs">Locations saisonnières</a></li>
+            <li><a href="#secteurs">Activités et visites</a></li>
+            <li><a href="#secteurs">Transport et VTC</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Ressources</h4>
+          <ul>
+            <li><a href="/demo">Essayer l'agent</a></li>
+            <li><a href="/docs">Documentation de l'API</a></li>
+            <li><a href="#installation">Installation</a></li>
+            <li><a href="#preuves">Ce qui est prouvé</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Légal</h4>
+          <ul>
+            <li><a href="/mentions-legales">Mentions légales</a></li>
+            <li><a href="/conditions">Conditions d'utilisation</a></li>
+            <li><a href="/confidentialite">Confidentialité</a></li>
+            <li><a href="/confidentialite#droits">RGPD et vos droits</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:hello@atlasflash.com">hello@atlasflash.com</a></li>
+            <li><a href="tel:+33659802491">+33 6 59 80 24 91</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-brand">© 2026 Atlas Master. Tous droits réservés.</div>
+        <div class="footer-legal-note">
+          Édité par BELLEVUE HUGUES, entrepreneur individuel — SIREN 839 385 499 RCS Paris.
+        </div>
+      </div>
     </div>
   </div>
 </footer>
