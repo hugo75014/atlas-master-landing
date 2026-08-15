@@ -467,9 +467,15 @@
     border-color: rgba(59, 158, 255, 0.4);
     background: rgba(59, 158, 255, 0.06);
   }
+  .agent-chip.active .dot { animation: live-pulse 1.1s ease-in-out infinite; }
   .agent-chip.done {
     border-color: rgba(163, 230, 53, 0.25);
   }
+  /* La séquence rejoue en boucle (voir script en fin de page) : une transition
+     nette entre chaque état, jamais un saut brutal — le même soin que le reste
+     des micro-interactions du produit. */
+  .agent-chip { transition: border-color 0.4s, background 0.4s; }
+  .agent-chip .dot { transition: background 0.3s; }
 
   /* ============================================================
      SECTION GENERIC
@@ -1622,8 +1628,10 @@
         </a>
       </div>
 
-      <!-- Agent activity chips -->
-      <div class="agent-chips" aria-label="Activité de l'agent en direct">
+      <!-- Agent activity chips — la séquence rejoue en boucle, voir script en fin
+           de page : le visiteur voit littéralement l'agent avancer, pas une
+           capture figée d'un état choisi au hasard. -->
+      <div class="agent-chips" id="heroChips" aria-label="Activité de l'agent en direct">
         <div class="agent-chip done">
           <span class="dot" aria-hidden="true"></span>
           <span>Demande comprise</span>
@@ -2476,6 +2484,68 @@
     setTimeout(() => {
       document.querySelectorAll('.reveal:not(.visible)').forEach(el => el.classList.add('visible'));
     }, 400);
+  })();
+
+  // Hero — l'agent avance vraiment, en boucle, dès l'arrivée sur la page.
+  //
+  // Avant : les 5 puces (« Demande comprise »… « Réservation confirmée ») étaient
+  // figées, une seule marquée « active » en dur dans le HTML. Ça ressemblait à un
+  // statut vivant sans jamais bouger — le premier écran ne montrait rien de ce que
+  // fait réellement le produit. Ici, la séquence rejoue le même déroulé que le
+  // widget en vrai (comprendre → chercher → trouver → vérifier → confirmer),
+  // en boucle, pour que le visiteur VOIE l'agent travailler dans les 3 premières
+  // secondes plutôt que de le lire dans un paragraphe plus bas.
+  (function() {
+    const wrap = document.getElementById('heroChips');
+    if (!wrap) return;
+    const chips = Array.from(wrap.querySelectorAll('.agent-chip'));
+    if (!chips.length) return;
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) {
+      // Respect total : pas d'animation, mais un état cohérent — tout confirmé,
+      // c'est la promesse du produit, pas un état intermédiaire arbitraire.
+      chips.forEach(c => { c.classList.remove('active'); c.classList.add('done'); });
+      return;
+    }
+
+    const STEP_MS = 1100;   // le temps de lire une puce avant la suivante
+    const PAUSE_MS = 2200;  // tout est confirmé : on laisse le temps de le voir
+    let i = 0;
+
+    function apply(activeIndex) {
+      chips.forEach((chip, idx) => {
+        chip.classList.toggle('done', idx < activeIndex);
+        chip.classList.toggle('active', idx === activeIndex);
+      });
+    }
+
+    function tick() {
+      if (i < chips.length) {
+        apply(i);
+        i += 1;
+        setTimeout(tick, STEP_MS);
+      } else {
+        // Dernière puce confirmée : plus aucune n'est "active", tout est "done".
+        chips.forEach(c => { c.classList.remove('active'); c.classList.add('done'); });
+        setTimeout(() => {
+          chips.forEach(c => { c.classList.remove('active', 'done'); });
+          i = 0;
+          setTimeout(tick, STEP_MS);
+        }, PAUSE_MS);
+      }
+    }
+
+    // Ne tourne que quand l'onglet est visible — inutile de dépenser des cycles
+    // (et de la batterie) pour une animation que personne ne regarde.
+    let started = false;
+    const startIfVisible = () => {
+      if (started || document.hidden) return;
+      started = true;
+      tick();
+    };
+    document.addEventListener('visibilitychange', startIfVisible);
+    startIfVisible();
   })();
 
   // Theme toggle (light / dark)
