@@ -65,38 +65,52 @@
 
   /* ====================
      LIGHT THEME OVERRIDES
+     Warm cream / yellow palette — sections alternate between 3 subtle warm tones.
+     Cards use high-opacity white glass to avoid the "gray" look on light backgrounds.
      ==================== */
   [data-theme="light"] {
-    --bg-deep:      #EEF2F8;
-    --bg-tint:      #F5F8FC;
-    --bg-soft:      #FFFFFF;
+    /* Warm yellow / cream base */
+    --bg-deep:      #F5EFD7;       /* deeper warm cream (slightly more yellow) */
+    --bg-tint:      #FBF7E8;       /* soft warm cream (default page bg) */
+    --bg-soft:      #FFFCF0;       /* warm white (for cards/inner surfaces) */
 
-    --ink:          #0A1628;
-    --ink-soft:     rgba(10, 22, 40, 0.78);
-    --ink-mute:     rgba(10, 22, 40, 0.55);
-    --ink-faint:    rgba(10, 22, 40, 0.30);
+    /* Section alternation — three subtle warm tones */
+    --warm-1:       #FBF7E8;       /* cream */
+    --warm-2:       #F8F1D2;       /* light yellow */
+    --warm-3:       #FCF0D6;       /* soft peach */
 
-    --cyan:         #1E7BD9;        /* slightly darker for AA contrast on white */
+    --ink:          #1A1A1A;
+    --ink-soft:     rgba(26, 26, 26, 0.78);
+    --ink-mute:     rgba(26, 26, 26, 0.58);
+    --ink-faint:    rgba(26, 26, 26, 0.32);
+
+    /* Slightly muted accents to harmonize with the warm palette */
+    --cyan:         #1E7BD9;
     --cyan-2:       #3B9EFF;
     --cyan-soft:    rgba(30, 123, 217, 0.14);
-    --lime:         #65A30D;        /* darker lime for contrast */
+    --lime:         #65A30D;
     --lime-soft:    rgba(101, 163, 13, 0.14);
 
-    /* Glass: opaque white-ish for proper readability */
-    --glass-bg:     rgba(255, 255, 255, 0.55);
-    --glass-bg-2:   rgba(255, 255, 255, 0.70);
-    --glass-border: rgba(15, 30, 60, 0.08);
-    --glass-border-strong: rgba(15, 30, 60, 0.14);
+    /* Glass: high-opacity warm white so cards don't look gray */
+    --glass-bg:        rgba(255, 252, 240, 0.82);
+    --glass-bg-2:      rgba(255, 252, 240, 0.92);
+    --glass-border:    rgba(160, 130, 60, 0.18);
+    --glass-border-strong: rgba(160, 130, 60, 0.28);
 
     --hero-bg-url:  url('assets/hero-bg-light.webp');
 
-    --shadow-soft:  0 20px 60px -10px rgba(15, 30, 60, 0.18);
+    --shadow-soft:  0 20px 60px -10px rgba(120, 90, 30, 0.18);
     --shadow-glow-cyan: 0 0 40px -5px rgba(30, 123, 217, 0.25);
     --shadow-glow-lime: 0 0 40px -5px rgba(101, 163, 13, 0.20);
 
     --theme-icon-sun: 1;
     --theme-icon-moon: 0;
   }
+
+  /* Per-section alternation (light mode only) — 3 subtle warm tones */
+  [data-theme="light"] section:nth-of-type(3n+2) { background: var(--warm-2); }
+  [data-theme="light"] section:nth-of-type(3n+3) { background: var(--warm-3); }
+  [data-theme="light"] section:nth-of-type(3n+4) { background: var(--warm-1); }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
