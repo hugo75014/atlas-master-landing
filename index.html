@@ -3,6 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Posé avant tout rendu, et avant la feuille de style : c'est ce marqueur qui
+     autorise le masquage initial des blocs animés. Le placer plus bas ferait
+     apparaître puis disparaître le contenu le temps d'une image. -->
+<script>document.documentElement.classList.add('js');</script>
 <title>Atlas Master — Agent de réservation autonome</title>
 <meta name="description" content="Atlas Master est un agent IA autonome qui accueille vos visiteurs, comprend leur demande en langage naturel et réserve pour de vrai jusqu'à confirmation vérifiée. Installation en une balise." />
 <meta name="theme-color" content="#0A1628" />
@@ -983,13 +987,20 @@
   /* ============================================================
      ANIMATIONS — Reveal on scroll
      ============================================================ */
-  .reveal {
+  /* Le masquage initial est conditionné à la présence de JavaScript (`.js`,
+     posé dès le <head>). Sans cette condition, 46 blocs de contenu restaient en
+     `opacity: 0` pour tout client qui n'exécute pas le script — dont un moteur
+     de recherche lors de son passage initial, le rendu JavaScript étant souvent
+     différé de plusieurs jours. Du contenu invisible au moment de l'analyse est
+     au mieux ignoré, au pire dévalué. Avec JS : comportement inchangé. Sans JS :
+     la page s'affiche entièrement, simplement sans l'animation. */
+  .js .reveal {
     opacity: 0;
     transform: translateY(24px);
     transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
                 transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
   }
-  .reveal.visible {
+  .js .reveal.visible {
     opacity: 1;
     transform: translateY(0);
   }
@@ -1000,7 +1011,7 @@
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
-    .reveal { opacity: 1; transform: none; }
+    .js .reveal { opacity: 1; transform: none; }
   }
 
   /* ============================================================
