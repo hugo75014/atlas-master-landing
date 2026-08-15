@@ -43,6 +43,14 @@
     --warn-2:       #FF9B6B;
     --warn-soft:    rgba(255, 107, 107, 0.12);
 
+    /* Surfaces « en creux » (fenêtre de démo, champ de la calculette, bloc de
+       code) : du noir pur en mode sombre lit comme un renfoncement légitime.
+       Sans override, ce même noir traverse tel quel en mode clair et produit un
+       pavé gris sale sur fond crème — trouvé en repassant la page en mode clair,
+       reproductible sur 3 sections distinctes. */
+    --inset-bg:        rgba(0, 0, 0, 0.25);
+    --inset-bg-strong: rgba(0, 0, 0, 0.35);
+
     /* Glass */
     --glass-bg:     rgba(255, 255, 255, 0.04);
     --glass-bg-2:   rgba(255, 255, 255, 0.06);
@@ -103,6 +111,12 @@
     --warn:         #D64545;
     --warn-2:       #E88A5A;
     --warn-soft:    rgba(214, 69, 69, 0.10);
+
+    /* Lavis chaud et sombre au lieu de noir — se lit comme un creux dans la
+       même famille de teintes que le fond crème, jamais comme un pavé gris qui
+       ne parle à rien d'autre sur la page. */
+    --inset-bg:        rgba(120, 90, 40, 0.10);
+    --inset-bg-strong: rgba(120, 90, 40, 0.16);
 
     /* Glass: high-opacity warm white so cards don't look gray */
     --glass-bg:        rgba(255, 252, 240, 0.82);
@@ -566,7 +580,7 @@
     margin-bottom: 48px;
   }
   .demo-window {
-    background: rgba(0, 0, 0, 0.25);
+    background: var(--inset-bg);
     border: 1px solid var(--glass-border);
     border-radius: var(--radius);
     overflow: hidden;
@@ -851,7 +865,7 @@
   }
   .install-text .btn-row { margin-top: 28px; }
   .code-block {
-    background: rgba(0, 0, 0, 0.35);
+    background: var(--inset-bg-strong);
     border: 1px solid var(--glass-border);
     border-radius: var(--radius);
     padding: 0;
@@ -1133,7 +1147,7 @@
   .sim-input-wrap {
     display: flex;
     align-items: center;
-    background: rgba(0, 0, 0, 0.25);
+    background: var(--inset-bg);
     border: 1px solid var(--glass-border-strong);
     border-radius: 12px;
     padding: 4px 4px 4px 16px;
@@ -1348,8 +1362,13 @@
     flex-shrink: 0;
     margin-top: 1px;
   }
+  /* Règle chromatique du site, tenue partout : cyan = Atlas et son action,
+     lime = le résultat acquis, warn = la friction subie. Ces coches marquent un
+     résultat obtenu, donc lime — comme les mêmes coches de la comparaison de
+     parcours plus haut, qui étaient déjà en lime. Elles étaient en cyan ici :
+     le même symbole ✓ changeait de couleur d'une section à l'autre. */
+  .aa-col.after .aa-list .mark { background: var(--lime-soft); color: var(--lime); }
   .aa-col.before .aa-list .mark { background: var(--warn-soft); color: var(--warn); }
-  .aa-col.after .aa-list .mark { background: rgba(59, 158, 255, 0.12); color: var(--cyan); }
 
   /* "Ce que vous gagnez" — 5 item list */
   .gain-list {
@@ -1603,8 +1622,12 @@
       </div>
 
       <h1 class="hero-title">
+        <!-- Un seul accent, pas deux dans la même phrase : le reste du site
+             n'utilise jamais cyan ET lime ensemble dans un même titre — c'est
+             le seul endroit qui le faisait, source du bruit chromatique relevé
+             à l'audit (palette « accidentelle »). -->
         Un agent qui <span class="cyan">réserve</span><br />
-        à la place de <span class="lime">vos clients</span>
+        à la place de vos clients
       </h1>
 
       <p class="hero-sub">
@@ -1708,7 +1731,7 @@
         <div class="parcours-step"><span class="ico">5</span> Atlas trouve le créneau</div>
         <div class="parcours-step"><span class="ico">6</span> Atlas effectue la réservation</div>
         <div class="parcours-step"><span class="ico">7</span> Atlas vérifie la confirmation</div>
-        <div class="parcours-step success"><span class="ico">✓</span> RÉSERVATION CONFIRMÉE</div>
+        <div class="parcours-step success"><span class="ico">✓</span> Réservation confirmée</div>
       </div>
     </div>
   </div>
