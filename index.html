@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Atlas Maître — Agent de réservation autonome</title>
-<meta name="description" content="Atlas Maître est un agent IA autonome qui accueille vos visiteurs, comprend leur demande en langage naturel et réserve pour de vrai jusqu'à confirmation vérifiée. Installation en une balise." />
+<title>Atlas Master — Agent de réservation autonome</title>
+<meta name="description" content="Atlas Master est un agent IA autonome qui accueille vos visiteurs, comprend leur demande en langage naturel et réserve pour de vrai jusqu'à confirmation vérifiée. Installation en une balise." />
 <meta name="theme-color" content="#0A1628" />
-<meta property="og:title" content="Atlas Maître — Agent de réservation autonome" />
+<meta property="og:title" content="Atlas Master — Agent de réservation autonome" />
 <meta property="og:description" content="Installé sur votre site en une balise. Il accueille, comprend, agit, vérifie et confirme. Jamais de double réservation." />
 <meta property="og:type" content="website" />
 
@@ -21,7 +21,7 @@
      ============================================================ */
 
   :root {
-    /* Palette */
+    /* Theme variables — overridden by [data-theme="light"] */
     --bg-deep:      #050B14;
     --bg-tint:      #0A1628;
     --bg-soft:      #0F1F38;
@@ -31,10 +31,10 @@
     --ink-mute:     rgba(255, 255, 255, 0.55);
     --ink-faint:    rgba(255, 255, 255, 0.32);
 
-    --cyan:         #3B9EFF;       /* bleu pétrole / cyan vif */
+    --cyan:         #3B9EFF;
     --cyan-2:       #5BB3FF;
     --cyan-soft:    rgba(59, 158, 255, 0.18);
-    --lime:         #A3E635;       /* vert lime */
+    --lime:         #A3E635;
     --lime-soft:    rgba(163, 230, 53, 0.18);
     --grad-accent:  linear-gradient(135deg, #3B9EFF 0%, #A3E635 100%);
 
@@ -43,6 +43,13 @@
     --glass-bg-2:   rgba(255, 255, 255, 0.06);
     --glass-border: rgba(255, 255, 255, 0.12);
     --glass-border-strong: rgba(255, 255, 255, 0.18);
+
+    /* Hero background */
+    --hero-bg-url:  url('assets/hero-bg.webp');
+
+    /* Theme indicator (for toggle button) */
+    --theme-icon-sun: 0;
+    --theme-icon-moon: 1;
 
     --font-sans:    'Manrope', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     --font-mono:    'JetBrains Mono', ui-monospace, Menlo, monospace;
@@ -54,6 +61,41 @@
     --shadow-soft:  0 20px 60px -10px rgba(0, 0, 0, 0.5);
     --shadow-glow-cyan: 0 0 40px -5px rgba(59, 158, 255, 0.35);
     --shadow-glow-lime: 0 0 40px -5px rgba(163, 230, 53, 0.25);
+  }
+
+  /* ====================
+     LIGHT THEME OVERRIDES
+     ==================== */
+  [data-theme="light"] {
+    --bg-deep:      #EEF2F8;
+    --bg-tint:      #F5F8FC;
+    --bg-soft:      #FFFFFF;
+
+    --ink:          #0A1628;
+    --ink-soft:     rgba(10, 22, 40, 0.78);
+    --ink-mute:     rgba(10, 22, 40, 0.55);
+    --ink-faint:    rgba(10, 22, 40, 0.30);
+
+    --cyan:         #1E7BD9;        /* slightly darker for AA contrast on white */
+    --cyan-2:       #3B9EFF;
+    --cyan-soft:    rgba(30, 123, 217, 0.14);
+    --lime:         #65A30D;        /* darker lime for contrast */
+    --lime-soft:    rgba(101, 163, 13, 0.14);
+
+    /* Glass: opaque white-ish for proper readability */
+    --glass-bg:     rgba(255, 255, 255, 0.55);
+    --glass-bg-2:   rgba(255, 255, 255, 0.70);
+    --glass-border: rgba(15, 30, 60, 0.08);
+    --glass-border-strong: rgba(15, 30, 60, 0.14);
+
+    --hero-bg-url:  url('assets/hero-bg-light.webp');
+
+    --shadow-soft:  0 20px 60px -10px rgba(15, 30, 60, 0.18);
+    --shadow-glow-cyan: 0 0 40px -5px rgba(30, 123, 217, 0.25);
+    --shadow-glow-lime: 0 0 40px -5px rgba(101, 163, 13, 0.20);
+
+    --theme-icon-sun: 1;
+    --theme-icon-moon: 0;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -78,10 +120,12 @@
     background:
       radial-gradient(1200px 800px at 50% -200px, rgba(59, 158, 255, 0.10), transparent 70%),
       radial-gradient(900px 600px at 80% 30%, rgba(163, 230, 53, 0.05), transparent 70%),
-      linear-gradient(180deg, #0A1628 0%, #050B14 50%, #050B14 100%);
+      linear-gradient(180deg, var(--bg-tint) 0%, var(--bg-deep) 50%, var(--bg-deep) 100%);
+    transition: background 0.5s ease;
   }
   html {
-    background: #050B14;
+    background: var(--bg-deep);
+    transition: background 0.5s ease;
   }
 
   a { color: inherit; text-decoration: none; }
@@ -122,6 +166,39 @@
     border: 1px solid var(--glass-border-strong);
     border-radius: var(--radius-xl);
   }
+
+  /* ============================================================
+     THEME TOGGLE BUTTON
+     ============================================================ */
+  .theme-toggle {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    color: var(--ink-soft);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: background 0.25s, border-color 0.25s, color 0.25s, transform 0.2s;
+    padding: 0;
+    flex-shrink: 0;
+  }
+  .theme-toggle:hover {
+    background: var(--glass-bg-2);
+    border-color: var(--glass-border-strong);
+    color: var(--cyan);
+    transform: scale(1.05);
+  }
+  .theme-toggle svg {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s;
+  }
+  .theme-toggle .icon-sun { opacity: var(--theme-icon-sun); transform: rotate(calc(var(--theme-icon-sun) * 180deg)) scale(var(--theme-icon-sun)); }
+  .theme-toggle .icon-moon { opacity: var(--theme-icon-moon); transform: rotate(calc(var(--theme-icon-moon) * 180deg)) scale(var(--theme-icon-moon)); position: absolute; }
 
   /* ============================================================
      HEADER
@@ -165,6 +242,11 @@
     transition: color 0.2s;
   }
   .nav-links a:hover { color: var(--ink); }
+  .nav-cta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
   .nav-mobile-cta { display: none; }
 
   /* ============================================================
@@ -228,8 +310,9 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: url('assets/hero-bg.webp') center / cover no-repeat;
+    background: var(--hero-bg-url) center / cover no-repeat;
     z-index: 0;
+    transition: background-image 0.4s ease;
   }
   .hero::after {
     content: '';
@@ -1385,6 +1468,8 @@
       padding: 10px 14px;
       font-size: 0.85rem;
     }
+    .theme-toggle { width: 36px; height: 36px; }
+    .theme-toggle svg { width: 16px; height: 16px; }
     .demo-screen { grid-template-columns: 1fr; }
     .demo-side { border-right: none; border-bottom: 1px solid var(--glass-border); }
     h1.hero-title { font-size: 2.4rem; }
@@ -1415,7 +1500,7 @@
 <header class="header">
   <div class="container">
     <nav class="nav" aria-label="Navigation principale">
-      <a href="#" class="logo" aria-label="Atlas Maître — Accueil">
+      <a href="#" class="logo" aria-label="Atlas Master — Accueil">
         <span class="logo-hex" aria-hidden="true">
           <svg viewBox="0 0 36 36" fill="none">
             <defs>
@@ -1428,7 +1513,7 @@
             <path d="M11 14 L18 10 L25 14 L25 22 L18 26 L11 22 Z" stroke="url(#hexGrad)" stroke-width="1.5" fill="none" opacity="0.7"/>
           </svg>
         </span>
-        Atlas Maître
+        Atlas Master
       </a>
       <ul class="nav-links">
         <li><a href="#fonctionnalites">Fonctionnalités</a></li>
@@ -1437,9 +1522,27 @@
         <li><a href="#fiabilite">Fiabilité</a></li>
         <li><a href="https://reservation.atlasflash.com/demo" target="_blank" rel="noopener">Tarifs</a></li>
       </ul>
-      <a href="https://reservation.atlasflash.com/demo" target="_blank" rel="noopener" class="btn btn-primary nav-mobile-cta">
-        Démo <span class="btn-arrow">→</span>
-      </a>
+      <div class="nav-cta">
+        <button type="button" id="themeToggle" class="theme-toggle" aria-label="Basculer entre mode clair et sombre" title="Mode clair / sombre">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <line x1="12" y1="2" x2="12" y2="4"/>
+            <line x1="12" y1="20" x2="12" y2="22"/>
+            <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/>
+            <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/>
+            <line x1="2" y1="12" x2="4" y2="12"/>
+            <line x1="20" y1="12" x2="22" y2="12"/>
+            <line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/>
+            <line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <a href="https://reservation.atlasflash.com/demo" target="_blank" rel="noopener" class="btn btn-primary nav-mobile-cta">
+          Démo <span class="btn-arrow">→</span>
+        </a>
+      </div>
     </nav>
   </div>
 </header>
@@ -1535,7 +1638,7 @@
     <!-- Comparison: parcours de perte vs parcours Atlas -->
     <div class="parcours-compare reveal">
       <div class="parcours-col bad glass-soft">
-        <div class="parcours-col-tag">Sans Atlas Maître</div>
+        <div class="parcours-col-tag">Sans Atlas Master</div>
         <div class="parcours-col-head">Le parcours qui fait perdre des réservations</div>
         <div class="parcours-step"><span class="ico">1</span> Le visiteur arrive sur votre site</div>
         <div class="parcours-step"><span class="ico">2</span> « Je veux prendre rendez-vous »</div>
@@ -1548,8 +1651,8 @@
         <div class="parcours-step abandon"><span class="ico">✕</span> ABANDON</div>
       </div>
       <div class="parcours-col good glass-soft">
-        <div class="parcours-col-tag">Avec Atlas Maître</div>
-        <div class="parcours-col-head">Le parcours qu'Atlas Maître exécute</div>
+        <div class="parcours-col-tag">Avec Atlas Master</div>
+        <div class="parcours-col-head">Le parcours qu'Atlas Master exécute</div>
         <div class="parcours-step"><span class="ico">1</span> Le visiteur arrive sur votre site</div>
         <div class="parcours-step"><span class="ico">2</span> « Je veux prendre rendez-vous »</div>
         <div class="parcours-step"><span class="ico">3</span> Atlas comprend la demande</div>
@@ -1570,7 +1673,7 @@
       <span class="section-eyebrow">Le bénéfice</span>
       <h2 class="section-title">Et si vous récupériez <br/>une partie de ces réservations perdues&nbsp;?</h2>
       <p class="section-sub">
-        Atlas Maître réduit les frictions entre l'intention du client et la réservation réellement confirmée. Au lieu de demander au visiteur de comprendre votre système de réservation, l'agent l'accompagne et agit pour lui.
+        Atlas Master réduit les frictions entre l'intention du client et la réservation réellement confirmée. Au lieu de demander au visiteur de comprendre votre système de réservation, l'agent l'accompagne et agit pour lui.
       </p>
     </div>
 
@@ -1590,7 +1693,7 @@
     <div class="section-head reveal">
       <h2 class="section-title">Comment le gain est créé</h2>
       <p class="section-sub">
-        Atlas Maître agit sur les quatre leviers qui font la différence entre un parcours qui convertit et un parcours qui fait fuir.
+        Atlas Master agit sur les quatre leviers qui font la différence entre un parcours qui convertit et un parcours qui fait fuir.
       </p>
     </div>
 
@@ -1607,7 +1710,7 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 7L9 18l-5-5"/></svg>
         </div>
         <h4>Moins d'abandons</h4>
-        <p>Atlas Maître accompagne le visiteur jusqu'à l'action au lieu de le laisser seul face au formulaire.</p>
+        <p>Atlas Master accompagne le visiteur jusqu'à l'action au lieu de le laisser seul face au formulaire.</p>
       </div>
       <div class="gain-card glass-soft reveal">
         <div class="gain-icon">
@@ -1680,7 +1783,7 @@
     <div class="section-head reveal">
       <h2 class="section-title">Ce n'est pas un chatbot. <br/>Il <span class="cyan">agit</span>.</h2>
       <p class="section-sub">
-        Un chatbot peut répondre à une question. Atlas Maître va plus loin&nbsp;: il peut effectuer le parcours de réservation et vérifier que la réservation a réellement été confirmée.
+        Un chatbot peut répondre à une question. Atlas Master va plus loin&nbsp;: il peut effectuer le parcours de réservation et vérifier que la réservation a réellement été confirmée.
       </p>
     </div>
 
@@ -1695,7 +1798,7 @@
         </ul>
       </div>
       <div class="flow-col atlas glass-soft">
-        <div class="flow-col-head">Atlas Maître <span class="tag">Action réelle</span></div>
+        <div class="flow-col-head">Atlas Master <span class="tag">Action réelle</span></div>
         <ul class="flow-list">
           <li class="active"><span class="num">1</span> Comprend</li>
           <li><span class="num">2</span> Explore le parcours de réservation</li>
@@ -1720,7 +1823,7 @@
         <span style="font-family: var(--font-heading); font-size: 1.4rem; font-weight: 600; color: var(--ink-soft);">accueil → confirmation</span>
       </div>
       <p class="time-caption">
-        Chaque seconde et chaque étape supplémentaire peuvent créer une friction. Atlas Maître raccourcit le parcours en prenant en charge l'action à la place du visiteur.
+        Chaque seconde et chaque étape supplémentaire peuvent créer une friction. Atlas Master raccourcit le parcours en prenant en charge l'action à la place du visiteur.
       </p>
     </div>
   </div>
@@ -1730,7 +1833,7 @@
 <section id="avant-apres">
   <div class="container">
     <div class="section-head reveal">
-      <h2 class="section-title">Avant / Après Atlas Maître</h2>
+      <h2 class="section-title">Avant / Après Atlas Master</h2>
       <p class="section-sub">
         La différence entre un parcours qui demande de l'effort au visiteur et un parcours qui agit à sa place.
       </p>
@@ -1740,7 +1843,7 @@
       <div class="aa-col before glass-soft">
         <div class="aa-col-head" style="color: var(--ink-soft);">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
-          Avant Atlas Maître
+          Avant Atlas Master
         </div>
         <ul class="aa-list">
           <li><span class="mark">✕</span> Le client cherche seul le bon service</li>
@@ -1754,7 +1857,7 @@
       <div class="aa-col after glass-soft">
         <div class="aa-col-head">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-          Avec Atlas Maître
+          Avec Atlas Master
         </div>
         <ul class="aa-list">
           <li><span class="mark">✓</span> Le client exprime sa demande naturellement</li>
@@ -1835,9 +1938,9 @@
   <div class="container">
     <div class="visitors-block glass-strong reveal">
       <span class="section-eyebrow">Un point essentiel</span>
-      <h2 class="section-title" style="margin-top: 8px;">Vous avez déjà les visiteurs. <br/>Atlas Maître vous aide à <span class="lime">mieux les convertir</span>.</h2>
+      <h2 class="section-title" style="margin-top: 8px;">Vous avez déjà les visiteurs. <br/>Atlas Master vous aide à <span class="lime">mieux les convertir</span>.</h2>
       <p>
-        Atlas Maître ne remplace pas votre acquisition client. Il intervient après l'arrivée du visiteur pour réduire les frictions qui peuvent empêcher une réservation d'aboutir.
+        Atlas Master ne remplace pas votre acquisition client. Il intervient après l'arrivée du visiteur pour réduire les frictions qui peuvent empêcher une réservation d'aboutir.
       </p>
       <p style="font-size: 0.92rem;">
         Le trafic que vous générez déjà peut être mieux transformé en réservations, sans changer votre stratégie d'acquisition.
@@ -1858,7 +1961,7 @@
 
     <div class="story-grid reveal">
       <div class="story-col glass-soft">
-        <div class="story-col-tag">Sans Atlas Maître</div>
+        <div class="story-col-tag">Sans Atlas Master</div>
         <div class="story-line"><span class="clock">22:47</span> Marie arrive sur votre site. Elle veut prendre rendez-vous.</div>
         <div class="story-line"><span class="clock">22:48</span> Elle ne sait pas quel service sélectionner.</div>
         <div class="story-line"><span class="clock">22:50</span> Le parcours lui demande plusieurs informations.</div>
@@ -1867,7 +1970,7 @@
         <div class="story-conclusion" style="background: rgba(255, 107, 107, 0.06); border-color: rgba(255, 107, 107, 0.25); color: #FF6B6B;">Une réservation potentiellement perdue.</div>
       </div>
       <div class="story-col atlas glass-soft">
-        <div class="story-col-tag">Avec Atlas Maître</div>
+        <div class="story-col-tag">Avec Atlas Master</div>
         <div class="story-line"><span class="clock">22:47</span> Marie explique simplement ce qu'elle veut.</div>
         <div class="story-line"><span class="clock">22:47</span> Atlas comprend.</div>
         <div class="story-line"><span class="clock">22:48</span> Atlas lui pose une seule question si nécessaire.</div>
@@ -1887,7 +1990,7 @@
     <div class="section-head reveal">
       <span class="section-eyebrow">Ce que fait l'agent</span>
       <h2 class="section-title">De l'accueil à la <span class="lime">réservation confirmée</span></h2>
-      <p class="section-sub">Atlas Maître prend en charge le parcours complet du visiteur jusqu'à la réservation réellement confirmée.</p>
+      <p class="section-sub">Atlas Master prend en charge le parcours complet du visiteur jusqu'à la réservation réellement confirmée.</p>
     </div>
 
     <div class="features-grid">
@@ -1976,7 +2079,7 @@
 <section id="demonstration">
   <div class="container">
     <div class="section-head reveal">
-      <h2 class="section-title">Regardez <span class="lime">Atlas Maître</span> travailler</h2>
+      <h2 class="section-title">Regardez <span class="lime">Atlas Master</span> travailler</h2>
       <p class="section-sub">Le parcours de réservation, étape par étape. L'agent agit réellement, vérifie réellement, confirme réellement.</p>
     </div>
 
@@ -2071,7 +2174,7 @@
       </div>
       <div class="step-card glass-soft reveal">
         <div class="step-num">02</div>
-        <h3>Atlas Maître agit</h3>
+        <h3>Atlas Master agit</h3>
         <p>L'agent comprend la demande, explore le parcours, vérifie les disponibilités et effectue la réservation.</p>
       </div>
       <div class="step-arrow" aria-hidden="true">
@@ -2145,7 +2248,7 @@
   <div class="container">
     <div class="section-head reveal">
       <h2 class="section-title">Conçu pour réserver. Conçu pour <span class="lime">ne pas se tromper.</span></h2>
-      <p class="section-sub">Atlas Maître ne se contente pas d'agir : il agit avec des garde-fous déterministes, traçables, vérifiables.</p>
+      <p class="section-sub">Atlas Master ne se contente pas d'agir : il agit avec des garde-fous déterministes, traçables, vérifiables.</p>
     </div>
 
     <div class="reliability-grid">
@@ -2215,7 +2318,7 @@
         <div class="install-text">
           <h2 class="section-title" style="text-align: left; margin-bottom: 0;">Une balise. Un agent. <span class="cyan">Votre site.</span></h2>
           <p>
-            Atlas Maître s'intègre à votre site avec une installation minimale. L'agent devient disponible pour vos visiteurs sans reconstruire votre système de réservation. Le widget est autonome, configurable, et respecte votre design.
+            Atlas Master s'intègre à votre site avec une installation minimale. L'agent devient disponible pour vos visiteurs sans reconstruire votre système de réservation. Le widget est autonome, configurable, et respecte votre design.
           </p>
           <div class="btn-row">
             <a href="https://reservation.atlasflash.com/docs" target="_blank" rel="noopener" class="btn btn-primary">
@@ -2238,7 +2341,7 @@
             <span class="demo-dot" aria-hidden="true"></span>
             <span class="filename">index.html</span>
           </div>
-<pre class="code-body"><span class="com">&lt;!-- Balise Atlas Maître à placer avant &lt;/body&gt; --&gt;</span>
+<pre class="code-body"><span class="com">&lt;!-- Balise Atlas Master à placer avant &lt;/body&gt; --&gt;</span>
 <span class="tag">&lt;script</span>
   <span class="attr">src</span>=<span class="str">"https://atlasflash.com/agent.js"</span>
   <span class="attr">data-tenant</span>=<span class="str">"votre-etablissement"</span>
@@ -2257,10 +2360,10 @@
   <div class="container">
     <div class="final-card glass-strong reveal">
       <h2>Voyez ce que vous pourriez <span class="lime">récupérer</span>.</h2>
-      <p class="sub">Un agent autonome qui accueille, comprend, agit, vérifie et confirme. Atlas Maître réduit les frictions entre l'intention de votre client et la réservation réelle.</p>
+      <p class="sub">Un agent autonome qui accueille, comprend, agit, vérifie et confirme. Atlas Master réduit les frictions entre l'intention de votre client et la réservation réelle.</p>
       <div class="final-cta-row">
         <a href="https://reservation.atlasflash.com/demo" target="_blank" rel="noopener" class="btn btn-primary">
-          Voir Atlas Maître en action
+          Voir Atlas Master en action
           <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <line x1="7" y1="17" x2="17" y2="7"/>
             <polyline points="7 7 17 7 17 17"/>
@@ -2282,7 +2385,7 @@
 <footer>
   <div class="container">
     <div class="footer-inner glass-soft">
-      <div class="footer-brand">Atlas Maître — agent de réservation autonome</div>
+      <div class="footer-brand">Atlas Master — agent de réservation autonome</div>
       <ul class="footer-links">
         <li>
           <a href="https://reservation.atlasflash.com/demo" target="_blank" rel="noopener">
@@ -2331,6 +2434,67 @@
     setTimeout(() => {
       document.querySelectorAll('.reveal:not(.visible)').forEach(el => el.classList.add('visible'));
     }, 1500);
+  })();
+
+  // Theme toggle (light / dark)
+  (function() {
+    const KEY = 'atlas-theme';
+    const root = document.documentElement;
+    const btn = document.getElementById('themeToggle');
+    if (!btn) return;
+
+    function getInitial() {
+      try {
+        const saved = localStorage.getItem(KEY);
+        if (saved === 'light' || saved === 'dark') return saved;
+      } catch (e) {}
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    }
+
+    function apply(theme, animate) {
+      if (animate !== false) {
+        root.style.transition = 'background 0.5s ease, color 0.3s ease';
+      } else {
+        root.style.transition = 'none';
+      }
+      if (theme === 'light') {
+        root.setAttribute('data-theme', 'light');
+      } else {
+        root.removeAttribute('data-theme');
+      }
+      btn.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
+      btn.title = theme === 'light' ? 'Passer en mode sombre' : 'Passer en mode clair';
+    }
+
+    function save(theme) {
+      try { localStorage.setItem(KEY, theme); } catch (e) {}
+    }
+
+    // Apply initial theme without animation
+    const initial = getInitial();
+    apply(initial, false);
+
+    // Toggle on click
+    btn.addEventListener('click', () => {
+      const current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+      const next = current === 'light' ? 'dark' : 'light';
+      apply(next, true);
+      save(next);
+    });
+
+    // React to system theme changes if user hasn't explicitly chosen
+    if (window.matchMedia) {
+      const mq = window.matchMedia('(prefers-color-scheme: light)');
+      const onChange = (e) => {
+        let saved = null;
+        try { saved = localStorage.getItem(KEY); } catch (err) {}
+        if (saved !== 'light' && saved !== 'dark') {
+          apply(e.matches ? 'light' : 'dark', true);
+        }
+      };
+      if (mq.addEventListener) mq.addEventListener('change', onChange);
+      else if (mq.addListener) mq.addListener(onChange);
+    }
   })();
 
   // Simulation calculator

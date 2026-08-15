@@ -1,6 +1,6 @@
-# Atlas Maître — Landing Page
+# Atlas Master — Landing Page
 
-Landing page officielle d'**Atlas Maître**, l'agent IA autonome qui réserve à la place de vos clients.
+Landing page officielle d'**Atlas Master**, l'agent IA autonome qui réserve à la place de vos clients.
 
 🔗 **Site en ligne** : https://kt6rgp435pphd.space.minimax.io
 
@@ -8,7 +8,7 @@ Landing page officielle d'**Atlas Maître**, l'agent IA autonome qui réserve à
 
 ## 🎯 À propos
 
-Cette landing page présente Atlas Maître comme un outil business :
+Cette landing page présente Atlas Master comme un outil business :
 - **Comprendre** la demande d'un client en langage naturel
 - **Agir** dans le parcours de réservation (clic, remplissage, exploration)
 - **Vérifier** que la réservation a réellement été confirmée
@@ -94,7 +94,7 @@ Le **glassmorphism** est l'élément visuel central : toutes les cartes utilisen
 ### Message business
 1. Hero — "Un agent qui réserve à la place de vos clients"
 2. **Le problème** — "Vous ne perdez pas des clients. Vous perdez des réservations."
-3. **Comparaison parcours** — Sans/Avec Atlas Maître
+3. **Comparaison parcours** — Sans/Avec Atlas Master
 4. **Le bénéfice** — +20-25% de réservations potentielles
 5. **Comment le gain est créé** — 4 cards
 6. **Calculatrice interactive** — Simulation en direct
@@ -173,10 +173,10 @@ Aucune configuration particulière nécessaire — il suffit d'uploader le conte
 
 ## 📜 Licence
 
-© Atlas Maître — Tous droits réservés.
+© Atlas Master — Tous droits réservés.
 
-Code de la landing page : propriété d'Atlas Maître.
-Contenu rédactionnel : propriété d'Atlas Maître.
+Code de la landing page : propriété d'Atlas Master.
+Contenu rédactionnel : propriété d'Atlas Master.
 Image de fond : générée programmatiquement, libre de droits.
 
 ---
