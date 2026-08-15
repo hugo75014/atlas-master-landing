@@ -37,12 +37,22 @@
     --lime:         #A3E635;
     --lime-soft:    rgba(163, 230, 53, 0.18);
     --grad-accent:  linear-gradient(135deg, #3B9EFF 0%, #A3E635 100%);
+    /* Seule couleur d'alerte du produit — la friction perdue, l'abandon. Un seul
+       usage sémantique volontairement rare, jamais un accent décoratif de plus. */
+    --warn:         #FF6B6B;
+    --warn-2:       #FF9B6B;
+    --warn-soft:    rgba(255, 107, 107, 0.12);
 
     /* Glass */
     --glass-bg:     rgba(255, 255, 255, 0.04);
     --glass-bg-2:   rgba(255, 255, 255, 0.06);
     --glass-border: rgba(255, 255, 255, 0.12);
     --glass-border-strong: rgba(255, 255, 255, 0.18);
+
+    /* Fond du header : délibérément plus opaque que --glass-bg (4 % — bien trop
+       transparent pour rester lisible au-dessus d'un titre qui défile dessous).
+       Un menu doit rester lisible en toute circonstance, un fond de carte non. */
+    --header-bg:    rgba(10, 22, 40, 0.82);
 
     /* Hero background */
     --hero-bg-url:  url('assets/hero-bg.webp');
@@ -90,12 +100,16 @@
     --cyan-soft:    rgba(30, 123, 217, 0.14);
     --lime:         #65A30D;
     --lime-soft:    rgba(101, 163, 13, 0.14);
+    --warn:         #D64545;
+    --warn-2:       #E88A5A;
+    --warn-soft:    rgba(214, 69, 69, 0.10);
 
     /* Glass: high-opacity warm white so cards don't look gray */
     --glass-bg:        rgba(255, 252, 240, 0.82);
     --glass-bg-2:      rgba(255, 252, 240, 0.92);
     --glass-border:    rgba(160, 130, 60, 0.18);
     --glass-border-strong: rgba(160, 130, 60, 0.28);
+    --header-bg:       rgba(251, 247, 232, 0.88);
 
     --hero-bg-url:  url('assets/hero-bg-light.webp');
 
@@ -222,6 +236,13 @@
     top: 0;
     z-index: 100;
     padding: 18px 0;
+    /* Fond opaque obligatoire : sans lui, le texte du menu se superpose au
+       contenu qui défile dessous — trouvé en scrollant la page en mode clair,
+       reproductible, pas un artefact de test. */
+    background: var(--header-bg);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    border-bottom: 1px solid var(--glass-border);
   }
   .nav {
     display: flex;
@@ -1001,7 +1022,7 @@
   .parcours-col {
     padding: 28px;
   }
-  .parcours-col.bad { border-color: rgba(255, 107, 107, 0.18); }
+  .parcours-col.bad { border-color: color-mix(in srgb, var(--warn) 18%, transparent); }
   .parcours-col.good { border-color: rgba(59, 158, 255, 0.30); background: rgba(59, 158, 255, 0.04); }
   .parcours-col-head {
     display: flex;
@@ -1042,8 +1063,8 @@
     font-size: 0.78rem;
     font-weight: 700;
   }
-  .parcours-step.abandon { color: #FF6B6B; font-weight: 600; }
-  .parcours-step.abandon .ico { background: rgba(255, 107, 107, 0.12); color: #FF6B6B; }
+  .parcours-step.abandon { color: var(--warn); font-weight: 600; }
+  .parcours-step.abandon .ico { background: var(--warn-soft); color: var(--warn); }
   .parcours-step.success { color: var(--lime); font-weight: 600; }
   .parcours-step.success .ico { background: rgba(163, 230, 53, 0.12); color: var(--lime); }
   .parcours-col.good .parcours-step .ico { background: rgba(59, 158, 255, 0.12); color: var(--cyan); }
@@ -1321,7 +1342,7 @@
     flex-shrink: 0;
     margin-top: 1px;
   }
-  .aa-col.before .aa-list .mark { background: rgba(255, 107, 107, 0.10); color: #FF6B6B; }
+  .aa-col.before .aa-list .mark { background: var(--warn-soft); color: var(--warn); }
   .aa-col.after .aa-list .mark { background: rgba(59, 158, 255, 0.12); color: var(--cyan); }
 
   /* "Ce que vous gagnez" — 5 item list */
@@ -1412,7 +1433,7 @@
     flex-shrink: 0;
     margin-top: 2px;
   }
-  .story-line.abandon { color: #FF6B6B; font-weight: 600; }
+  .story-line.abandon { color: var(--warn); font-weight: 600; }
   .story-line.success { color: var(--lime); font-weight: 600; }
   .story-col.atlas .story-line .clock { color: var(--cyan); }
   .story-conclusion {
@@ -1424,6 +1445,11 @@
     color: var(--lime);
     font-size: 0.95rem;
     font-weight: 600;
+  }
+  .story-conclusion.warn {
+    background: var(--warn-soft);
+    border-color: color-mix(in srgb, var(--warn) 25%, transparent);
+    color: var(--warn);
     text-align: center;
   }
 
@@ -1567,7 +1593,7 @@
     <div class="hero-card glass-strong reveal">
       <div class="live-badge">
         <span class="live-dot" aria-hidden="true"></span>
-        <span>Agent en fonctionnement — <span class="highlight">167 tests</span>, réservations réelles vérifiées</span>
+        <span>Agent en fonctionnement, <span class="highlight">205 tests</span>, réservations réelles vérifiées</span>
       </div>
 
       <h1 class="hero-title">
@@ -1630,13 +1656,13 @@
       <span class="section-eyebrow">Le problème</span>
       <h2 class="section-title">Vous ne perdez pas des clients. <br/>Vous perdez des <span class="cyan">réservations</span>.</h2>
       <p class="section-sub">
-        Un visiteur peut être prêt à réserver, puis abandonner en cours de route. Le parcours est trop long, trop compliqué, demande trop d'informations — ou simplement trop d'étapes.
+        Un visiteur peut être prêt à réserver, puis abandonner en cours de route. Le parcours est trop long, trop compliqué, demande trop d'informations, ou simplement trop d'étapes.
       </p>
     </div>
 
     <div class="big-number-wrap reveal">
       <div style="font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-mute); margin-bottom: 8px;">Friction moyenne observée</div>
-      <div class="big-number" style="font-size: clamp(2.8rem, 5vw, 4.2rem); background: linear-gradient(135deg, #FF6B6B 0%, #FF9B6B 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">30 %+</div>
+      <div class="big-number" style="font-size: clamp(2.8rem, 5vw, 4.2rem); background: linear-gradient(135deg, var(--warn) 0%, var(--warn-2) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">30 %+</div>
       <p class="big-number-caption">
         des parcours de réservation peuvent rester inachevés à cause des frictions, du temps d'attente et de la complexité du parcours client.
       </p>
@@ -1662,7 +1688,7 @@
         <div class="parcours-step"><span class="ico">6</span> Création de compte</div>
         <div class="parcours-step"><span class="ico">7</span> Informations supplémentaires demandées</div>
         <div class="parcours-step"><span class="ico">8</span> Attente de confirmation</div>
-        <div class="parcours-step abandon"><span class="ico">✕</span> ABANDON</div>
+        <div class="parcours-step abandon"><span class="ico">✕</span> Abandon</div>
       </div>
       <div class="parcours-col good glass-soft">
         <div class="parcours-col-tag">Avec Atlas Master</div>
@@ -1981,7 +2007,7 @@
         <div class="story-line"><span class="clock">22:50</span> Le parcours lui demande plusieurs informations.</div>
         <div class="story-line"><span class="clock">22:53</span> Elle hésite.</div>
         <div class="story-line abandon"><span class="clock">22:55</span> Elle abandonne.</div>
-        <div class="story-conclusion" style="background: rgba(255, 107, 107, 0.06); border-color: rgba(255, 107, 107, 0.25); color: #FF6B6B;">Une réservation potentiellement perdue.</div>
+        <div class="story-conclusion warn">Une réservation potentiellement perdue.</div>
       </div>
       <div class="story-col atlas glass-soft">
         <div class="story-col-tag">Avec Atlas Master</div>
@@ -2016,7 +2042,7 @@
           </svg>
         </div>
         <h3>Accueil et dialogue naturel</h3>
-        <p>Comprend une demande en langage courant, pose une question à la fois quand une information manque — jamais un formulaire, jamais une valeur inventée.</p>
+        <p>Comprend une demande en langage courant, pose une question à la fois quand une information manque : jamais un formulaire, jamais une valeur inventée.</p>
       </div>
 
       <!-- 2 -->
@@ -2028,7 +2054,7 @@
           </svg>
         </div>
         <h3>Exploration autonome</h3>
-        <p>Découvre seul le parcours de réservation d'un site inconnu : clique, remplit, avance d'étape en étape — geste naturel, souris et frappe réelles.</p>
+        <p>Découvre seul le parcours de réservation d'un site inconnu : clique, remplit, avance d'étape en étape, avec un geste naturel, souris et frappe réelles.</p>
       </div>
 
       <!-- 3 -->
@@ -2054,7 +2080,7 @@
           </svg>
         </div>
         <h3>Deux agents, un arbitre</h3>
-        <p>Deux analyses indépendantes de chaque demande, comparées par un arbitre déterministe — jamais d'action irréversible sans plan validé.</p>
+        <p>Deux analyses indépendantes de chaque demande, comparées par un arbitre déterministe : jamais d'action irréversible sans plan validé.</p>
       </div>
 
       <!-- 5 -->
@@ -2071,7 +2097,7 @@
           </svg>
         </div>
         <h3>Vérification professionnelle</h3>
-        <p>La confirmation d'une réservation s'appuie sur l'accès du professionnel (base, API) — jamais sur un simple texte affiché à l'écran.</p>
+        <p>La confirmation d'une réservation s'appuie sur l'accès du professionnel (base, API), jamais sur un simple texte affiché à l'écran.</p>
       </div>
 
       <!-- 6 -->
@@ -2083,7 +2109,7 @@
           </svg>
         </div>
         <h3>Gouvernance et plafonds</h3>
-        <p>Politique de dépense, audit infalsifiable en base, isolation stricte entre établissements — chaque établissement ne voit que ses propres données.</p>
+        <p>Politique de dépense, audit infalsifiable en base, isolation stricte entre établissements : chaque établissement ne voit que ses propres données.</p>
       </div>
     </div>
   </div>
@@ -2152,7 +2178,7 @@
               <div class="demo-step-num">05</div>
               <div class="demo-step-text">
                 <strong>Confirmation vérifiée</strong>
-                <span>Lecture de l'ID en base — pas seulement à l'écran</span>
+                <span>Lecture de l'ID en base, pas seulement à l'écran</span>
               </div>
             </div>
             <div class="demo-status">
@@ -2219,7 +2245,7 @@
               <line x1="9" y1="12" x2="15" y2="12"/>
             </svg>
           </div>
-          <div class="stat-number">167</div>
+          <div class="stat-number">205</div>
           <div class="stat-label">tests automatisés</div>
         </div>
         <div class="stat">
@@ -2300,7 +2326,7 @@
           </span>
           Audit en base
         </h4>
-        <p>Chaque action est enregistrée de manière infalsifiable. Qui, quoi, quand, comment — tout est rejouable et auditable.</p>
+        <p>Chaque action est enregistrée de manière infalsifiable. Qui, quoi, quand, comment : tout est rejouable et auditable.</p>
       </div>
       <div class="reliability-card glass-soft reveal">
         <h4>
@@ -2318,7 +2344,7 @@
           </span>
           États « inconnu » gérés
         </h4>
-        <p>Quand le système ne sait pas, il ne devine pas. Il revérifie, interroge, ou demande — jamais d'action à l'aveugle.</p>
+        <p>Quand le système ne sait pas, il ne devine pas. Il revérifie, interroge, ou demande, jamais d'action à l'aveugle.</p>
       </div>
     </div>
   </div>
@@ -2357,10 +2383,8 @@
           </div>
 <pre class="code-body"><span class="com">&lt;!-- Balise Atlas Master à placer avant &lt;/body&gt; --&gt;</span>
 <span class="tag">&lt;script</span>
-  <span class="attr">src</span>=<span class="str">"https://atlasflash.com/agent.js"</span>
-  <span class="attr">data-tenant</span>=<span class="str">"votre-etablissement"</span>
-  <span class="attr">data-establishment</span>=<span class="str">"id-1234"</span>
-  <span class="attr">defer</span>
+  <span class="attr">src</span>=<span class="str">"https://reservation.atlasflash.com/widget/atlas-widget.js"</span>
+  <span class="attr">data-atlas-key</span>=<span class="str">"atk_live_xxxxxxxx"</span>
 <span class="tag">&gt;&lt;/script&gt;</span>
 </pre>
         </div>
@@ -2440,14 +2464,18 @@
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.05, rootMargin: '0px 0px -40px 0px' });
+    }, { threshold: 0, rootMargin: '0px 0px -10px 0px' });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-    // Safety: if user scrolls past an element quickly or page loads scrolled,
-    // make sure all elements are visible after 1.5s as a fallback
+    // Filet de sécurité : un lien d'ancre (menu, partage) saute directement sur une
+    // section pendant l'animation `scroll-behavior: smooth`, avant que l'observer
+    // n'ait eu l'occasion de la voir passer dans la fenêtre — trouvé en testant un
+    // clic réel sur « Fonctionnalités » : la section restait invisible ~1,5-2 s, le
+    // délai même de cet ancien filet. Réduit à 400 ms : assez pour couvrir la durée
+    // du scroll animé, trop court pour être perçu comme un vide.
     setTimeout(() => {
       document.querySelectorAll('.reveal:not(.visible)').forEach(el => el.classList.add('visible'));
-    }, 1500);
+    }, 400);
   })();
 
   // Theme toggle (light / dark)

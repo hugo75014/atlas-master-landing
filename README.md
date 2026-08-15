@@ -2,7 +2,7 @@
 
 Landing page officielle d'**Atlas Master**, l'agent IA autonome qui réserve à la place de vos clients.
 
-🔗 **Site en ligne** : https://kt6rgp435pphd.space.minimax.io
+🔗 **Le produit** : https://reservation.atlasflash.com (cette landing page n'est pas encore déployée)
 
 ---
 
@@ -183,7 +183,6 @@ Image de fond : générée programmatiquement, libre de droits.
 
 ## 🔗 Liens utiles
 
-- **Démo en ligne** : https://kt6rgp435pphd.space.minimax.io
 - **Démonstration produit** : https://reservation.atlasflash.com/demo
 - **Documentation API** : https://reservation.atlasflash.com/docs
 
